@@ -1,0 +1,59 @@
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+@import 'assignment-list';
+@import 'assignment-attempt';
+
+// Global Layout Classes
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    padding: 1rem;
+
+    @include min-width($bp-tablet) {
+        padding: 2rem;
+    }
+}
+
+.header {
+    background-color: $primary-color;
+    color: white;
+    padding: 1rem 2rem;
+    @include nice-shadow;
+
+    &__title {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+}
+
+// Utility classes for buttons
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.2s;
+
+    &--primary {
+        background-color: $primary-color;
+        color: white;
+
+        &:hover {
+            background-color: $primary-hover;
+        }
+    }
+
+    &--secondary {
+        background-color: $secondary-color;
+        color: white;
+
+        &:hover {
+            filter: brightness(0.9);
+        }
+    }
+}
